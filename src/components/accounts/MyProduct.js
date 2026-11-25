@@ -21,6 +21,23 @@ function Myproduct() {
       .catch((err) => console.log(err));
   }, [token]);
 
+  function handleDelete(id) {
+    axios
+      .delete(`${API_URL}/api/account/delete-product/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json",
+        },
+      })
+      .then((res) => {
+        alert("Xóa sản phẩm thành công")
+        setProduct(
+          products.filter((product) => product.id !== id)
+        );
+      })
+      .catch((err) => console.log(err))
+  }
+
   return (
     <>
       <div class="col-sm-9">
@@ -62,12 +79,17 @@ function Myproduct() {
                     </td>
 
                     <td className="cart_total">
-                      <a>
-                        <Link to={`/account/edit-product/${product.id}`} >Edit</Link>
+                      <a href="dd">
+                        <Link to={`/account/edit-product/${product.id}`}>
+                          Edit
+                        </Link>
                       </a>
-                      <a href={`/shop/account/delete-product/${product.id}`}>
-                        delete
-                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(product.id)}
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 );
