@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { CartContext } from '../Context';
 
 function Head() {
+	const {qty} = useContext(CartContext)
   return (
     <header id="header">
 		<div className="header_top">
@@ -67,7 +69,7 @@ function Head() {
 								<li><Link to="/account"><i className="fa fa-user"></i> Account</Link></li>
 								<li><a href="đ"><i className="fa fa-star"></i> Wishlist</a></li>
 								<li><a href="checkout.html"><i className="fa fa-crosshairs"></i> Checkout</a></li>
-								<li><Link to="product/cart"><i className="fa fa-shopping-cart"></i> Cart</Link></li>
+								<li><Link to="product/cart"><i className="fa fa-shopping-cart"></i> Cart ({qty})</Link></li>
 								<li><Link to="/login"><i className="fa fa-lock"></i>Login</Link></li>
 							</ul>
 						</div>

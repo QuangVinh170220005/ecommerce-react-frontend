@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import API_URL from "../config";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { CartContext } from "./Context";
 
 function Home() {
   const [products, setProducts] = useState([]);
@@ -21,6 +22,26 @@ function Home() {
       .catch((err) => console.log(err));
   }, [token]);
 
+  const {setQty} = useContext(CartContext)
+
+  function addToCart(id){
+    const cart = JSON.parse(localStorage.getItem('cart')||"{}")
+    if(cart[id]){
+      cart[id] = cart[id] + 1
+    }else{
+      cart[id] = 1
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart))
+    let total = 0
+    Object.values(cart).map(qty => {
+      total += qty;
+    })
+
+    setQty(total)
+  }
+
+
   return (
     <>
       <div className="features_items">
@@ -36,17 +57,17 @@ function Home() {
                         <img src={`${API_URL}/user/images/product-details/${image[0]}`} alt="" />
                         <h2>{product.price}</h2>
                         <Link to={`/product-detail/${product.id}`}><p>{product.name}</p></Link>
-                        <a href="ss" className="btn btn-default add-to-cart">
-                        <i className="fa fa-shopping-cart"></i>Add to cart
-                        </a>
+                        <button type="button" onClick={() => addToCart(product.id)} className="btn btn-default add-to-cart">
+                          <i className="fa fa-shopping-cart"></i>Add to cart
+                        </button>
                     </div>
                     <div className="product-overlay">
                         <div className="overlay-content">
                         <h2>{product.price}</h2>
                         <Link to={`/product-detail/${product.id}`}><p>{product.name}</p></Link>
-                        <a href="jj" className="btn btn-default add-to-cart">
-                            <i className="fa fa-shopping-cart"></i>Add to cart
-                        </a>
+                        <button type="button" onClick={() => addToCart(product.id)} className="btn btn-default add-to-cart">
+                          <i className="fa fa-shopping-cart"></i>Add to cart
+                        </button>
                         </div>
                     </div>
                     </div>

@@ -15,6 +15,7 @@ import AddProduct from './components/accounts/AddProduct';
 import EditProduct from './components/accounts/EditProduct';
 import ProductDetail from './components/product/ProductDetail';
 import Cart from './components/cart/Cart';
+import { CartContext } from './components/Context';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

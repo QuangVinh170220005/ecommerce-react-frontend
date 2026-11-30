@@ -1,10 +1,12 @@
 import axios from "axios"
 import API_URL from "../../config"
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
+import { CartContext } from "../Context"
 
 function Cart(props){
     const [products, setProduct] = useState([])
     const token =  localStorage.getItem('token')
+    const {setQty} = useContext(CartContext)
     
     useEffect(() =>{
         const cart = JSON.parse(localStorage.getItem('cart')||"{}")
@@ -42,6 +44,12 @@ function Cart(props){
                 }
             })
         })
+
+        let total = 0
+        Object.values(cart).map(qty => {
+            total += qty;
+        });
+        setQty(total);
     }
 
     const cartTotal = () =>{
@@ -56,7 +64,12 @@ function Cart(props){
         const cart = JSON.parse(localStorage.getItem('cart'))
         delete cart[id]
         localStorage.setItem('cart', JSON.stringify(cart))
-        setProduct(products.filter(product => product.id !== id))
+        // setProduct(products.filter(product => product.id !== id))
+        let total = 0;
+        Object.values(cart).map(qty => {
+            total += qty;
+        });
+        setQty(total);
     }
 
     return (
