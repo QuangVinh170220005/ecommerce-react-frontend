@@ -67,7 +67,7 @@ function Head() {
 								<li><Link to="/account"><i className="fa fa-user"></i> Account</Link></li>
 								<li><a href="đ"><i className="fa fa-star"></i> Wishlist</a></li>
 								<li><a href="checkout.html"><i className="fa fa-crosshairs"></i> Checkout</a></li>
-								<li><a href="cart.html"><i className="fa fa-shopping-cart"></i> Cart</a></li>
+								<li><Link to="product/cart"><i className="fa fa-shopping-cart"></i> Cart</Link></li>
 								<li><Link to="/login"><i className="fa fa-lock"></i>Login</Link></li>
 							</ul>
 						</div>

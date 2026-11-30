@@ -13,6 +13,8 @@ import Account from './components/accounts/Account';
 import Myproduct from './components/accounts/MyProduct';
 import AddProduct from './components/accounts/AddProduct';
 import EditProduct from './components/accounts/EditProduct';
+import ProductDetail from './components/product/ProductDetail';
+import Cart from './components/cart/Cart';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -29,6 +31,8 @@ root.render(
           <Route path='/account/product' element={<Myproduct/>}/>
           <Route path='/account/add-product' element={<AddProduct/>}/>
           <Route path='/account/edit-product/:id' element={<EditProduct/>}/>
+          <Route path='/product-detail/:id' element = {<ProductDetail/>} />
+          <Route path='/product/cart' element = {<Cart/>} />
         </Routes>
       </App>
     </BrowserRouter>

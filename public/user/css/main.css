@@ -1653,12 +1653,42 @@ h2.title {
     line-height: 28px;
 }
 
+.cart_quantity_button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.cart_quantity_up,
+.cart_quantity_down,
+.cart_quantity_delete {
+    background: #F0F0E9;
+    border: 0;
+    color: #696763;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    width: 35px;
+    line-height: 28px;
+}
+
+.cart_quantity_up:hover,
+.cart_quantity_down:hover,
+.cart_quantity_delete:hover {
+    background: #FE980F;
+    color: #FFFFFF;
+}
+
 .cart_quantity_input {
     color: #696763;
-    float: left;
     font-size: 16px;
     text-align: center;
     font-family: 'Roboto', sans-serif;
+    height: 28px;
+    width: 40px;
+    border: 0;
+    border-radius: 0;
 }
 
 .cart_delete {
