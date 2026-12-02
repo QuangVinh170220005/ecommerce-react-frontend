@@ -16,27 +16,33 @@ import EditProduct from './components/accounts/EditProduct';
 import ProductDetail from './components/product/ProductDetail';
 import Cart from './components/cart/Cart';
 import { CartContext } from './components/Context';
+import Wishlist from './components/wishlist/Wishlist';
+import { Provider } from 'react-redux';
+import { Store } from './redux/Store';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App>
-        <Routes>
-          <Route path='/' element={<Home/>} />
-          <Route path='/blog' element={<Blog/>}/>
-          <Route path="/blog-detail/:id" element={<BlogDetail/>}/>
-          <Route path='/register' element={<Register/>}/>
-          <Route path='/login' element={<Login/>}/>
-          <Route path='/account' element={<Account/>}/>
-          <Route path='/account/product' element={<Myproduct/>}/>
-          <Route path='/account/add-product' element={<AddProduct/>}/>
-          <Route path='/account/edit-product/:id' element={<EditProduct/>}/>
-          <Route path='/product-detail/:id' element = {<ProductDetail/>} />
-          <Route path='/product/cart' element = {<Cart/>} />
-        </Routes>
-      </App>
-    </BrowserRouter>
+    <Provider store={Store}>
+      <BrowserRouter>
+        <App>
+          <Routes>
+            <Route path='/' element={<Home/>} />
+            <Route path='/blog' element={<Blog/>}/>
+            <Route path="/blog-detail/:id" element={<BlogDetail/>}/>
+            <Route path='/register' element={<Register/>}/>
+            <Route path='/login' element={<Login/>}/>
+            <Route path='/account' element={<Account/>}/>
+            <Route path='/account/product' element={<Myproduct/>}/>
+            <Route path='/account/add-product' element={<AddProduct/>}/>
+            <Route path='/account/edit-product/:id' element={<EditProduct/>}/>
+            <Route path='/product-detail/:id' element = {<ProductDetail/>} />
+            <Route path='/product/cart' element = {<Cart/>} />
+            <Route path='/product/wishlist' element = {<Wishlist/>} />
+          </Routes>
+        </App>
+      </BrowserRouter>
+    </Provider>
   </React.StrictMode>
 );
 

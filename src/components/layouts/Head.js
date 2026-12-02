@@ -1,9 +1,11 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../Context';
+import { useSelector } from 'react-redux';
 
 function Head() {
-	const {qty} = useContext(CartContext)
+	const {qty, wish} = useContext(CartContext)
+	const qtyCart = useSelector((state) => state.cart.qty)
   return (
     <header id="header">
 		<div className="header_top">
@@ -67,9 +69,9 @@ function Head() {
 						<div className="shop-menu clearfix pull-right">
 							<ul className="nav navbar-nav">
 								<li><Link to="/account"><i className="fa fa-user"></i> Account</Link></li>
-								<li><a href="đ"><i className="fa fa-star"></i> Wishlist</a></li>
-								<li><a href="checkout.html"><i className="fa fa-crosshairs"></i> Checkout</a></li>
-								<li><Link to="product/cart"><i className="fa fa-shopping-cart"></i> Cart ({qty})</Link></li>
+								<li><Link to="/product/wishlist"><i className="fa fa-star"></i> Wishlist ({wish})</Link></li>
+								<li><a href="checkout.html"><i className="fa fa-crosshairs"></i> Checkout ({qtyCart})</a></li>
+								<li><Link to="/product/cart"><i className="fa fa-shopping-cart"></i> Cart ({qty})</Link></li>
 								<li><Link to="/login"><i className="fa fa-lock"></i>Login</Link></li>
 							</ul>
 						</div>

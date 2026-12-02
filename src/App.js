@@ -21,9 +21,15 @@ function App(props) {
   }
   const [qty, setQty] = useState(totalQty);
 
+  const totalWishlist = () =>{
+    const wishlist = JSON.parse(localStorage.getItem('wishlist')||"[]")
+    return wishlist.length
+  }
+  const [wish, setWish] = useState(totalWishlist)
+
   return (
    <>
-      <CartContext.Provider value={{qty, setQty}}>
+      <CartContext.Provider value={{qty, setQty, wish, setWish}}>
         <Head/>
           <section>
           <div className="container">

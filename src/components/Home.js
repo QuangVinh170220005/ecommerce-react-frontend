@@ -3,6 +3,8 @@ import API_URL from "../config";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { CartContext } from "./Context";
+import { useDispatch } from "react-redux";
+import { setCartQty } from "../redux/CounterSlice";
 
 function Home() {
   const [products, setProducts] = useState([]);
@@ -22,7 +24,8 @@ function Home() {
       .catch((err) => console.log(err));
   }, [token]);
 
-  const {setQty} = useContext(CartContext)
+  const {setQty, setWish} = useContext(CartContext)
+  const dispatch = useDispatch()
 
   function addToCart(id){
     const cart = JSON.parse(localStorage.getItem('cart')||"{}")
@@ -39,6 +42,17 @@ function Home() {
     })
 
     setQty(total)
+    dispatch(setCartQty(total))
+
+  }
+
+  function addToWishlist(id){
+    const wishlist = JSON.parse(localStorage.getItem('wishlist')||"[]")
+    if (!wishlist.includes(id)) {
+      wishlist.push(id);
+    }
+    localStorage.setItem('wishlist', JSON.stringify(wishlist))
+    setWish(wishlist.length)
   }
 
 
@@ -74,9 +88,9 @@ function Home() {
                     <div className="choose">
                     <ul className="nav nav-pills nav-justified">
                         <li>
-                        <a href="d">
-                            <i className="fa fa-plus-square"></i>Add to wishlist
-                        </a>
+                         <button type="button" onClick={() => addToWishlist(product.id)}>
+                          <i className="fa fa-plus-square"></i>Add to Wishlist
+                        </button>
                         </li>
                         <li>
                         <a href="d">

@@ -2,11 +2,14 @@ import axios from "axios"
 import API_URL from "../../config"
 import { useContext, useEffect, useState } from "react"
 import { CartContext } from "../Context"
+import { useDispatch } from "react-redux"
+import { setCartQty } from "../../redux/CounterSlice"
 
 function Cart(props){
     const [products, setProduct] = useState([])
     const token =  localStorage.getItem('token')
     const {setQty} = useContext(CartContext)
+    const dispatch = useDispatch()
     
     useEffect(() =>{
         const cart = JSON.parse(localStorage.getItem('cart')||"{}")
@@ -50,6 +53,7 @@ function Cart(props){
             total += qty;
         });
         setQty(total);
+        dispatch(setCartQty(total));
     }
 
     const cartTotal = () =>{
@@ -64,12 +68,13 @@ function Cart(props){
         const cart = JSON.parse(localStorage.getItem('cart'))
         delete cart[id]
         localStorage.setItem('cart', JSON.stringify(cart))
-        // setProduct(products.filter(product => product.id !== id))
+        setProduct(products.filter(product => product.id !== id))
         let total = 0;
         Object.values(cart).map(qty => {
             total += qty;
         });
         setQty(total);
+        dispatch(setCartQty(total));
     }
 
     return (
